@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id         Int        @id @default(autoincrement())
+  login      String     @unique @db.VarChar(5)      // credencial numérica de 5 caracteres
+  senha      String     @db.VarChar(60)             // bcrypt hash
+  assessores Assessor[]
+}
+
+model Assessor {
+  id          Int        @id @default(autoincrement())
+  nome        String     @db.VarChar(100)
+  nascimento  DateTime
+  telefone    String     @db.VarChar(15)
+  registro    String     @unique @db.VarChar(6)     // login do assessor
+  senha       String     @db.VarChar(60)            // bcrypt hash
+  gabinete    String     @db.VarChar(50)
+  adminId     Int
+  admin       Admin      @relation(fields: [adminId], references: [id])
+  pacientes   Paciente[]
+}
+
+model Paciente {
+  id           Int           @id @default(autoincrement())
+  nome         String        @db.VarChar(100)
+  nascimento   DateTime
+  endereco     String        @db.VarChar(200)
+  celular      String        @db.VarChar(15)
+  localContato String        @db.VarChar(20)
+  descricao    String        @db.Text
+  assessorId   Int
+  assessor     Assessor      @relation(fields: [assessorId], references: [id])
+  atendimentos Atendimento[]
+}
+
+model Atendimento {
+  id          Int       @id @default(autoincrement())
+  descricao   String    @db.Text
+  status      Status    @default(ABERTO)
+  criadoEm    DateTime  @default(now())
+  concluidoEm DateTime?
+  pacienteId  Int
+  paciente    Paciente  @relation(fields: [pacienteId], references: [id])
+}
+
+enum Status {
+  ABERTO
+  CONCLUIDO
+}

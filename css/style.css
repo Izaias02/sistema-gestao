@@ -1,0 +1,31 @@
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a1f44, #1f4fa3, #ffffff);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.card {
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.btn-metal {
+    background: linear-gradient(135deg, #0a1f44, #1f4fa3);
+    color: #fff;
+    border: none;
+}
+
+.btn-metal:hover {
+    opacity: 0.9;
+    color: #fff;
+}
+
+header {
+    background: #0a1f44;
+    color: #fff;
+    padding: 10px 20px;
+}
+
+header button {
+    float: right;
+}
